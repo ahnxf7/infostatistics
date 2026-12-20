@@ -1,0 +1,220 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infostatistics — Where Statistics Come to Life</title>
+<style>
+:root{--bg:#080d1c;--panel:#111a31;--muted:#a9b6d2;--cyan:#67e8f9;--purple:#a78bfa;--white:#f7f8ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 75% 5%,#253061 0,transparent 30%),var(--bg);color:var(--white);font:16px/1.6 system-ui,Arial,sans-serif}
+header{max-width:1100px;margin:auto;padding:24px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+a{color:var(--cyan);text-decoration:none}
+.brand{font-weight:850;font-size:1.25rem;letter-spacing:.4px}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}
+main{max-width:1100px;margin:auto;padding:20px 22px 70px}
+.hero{padding:58px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow{color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.03;margin:12px 0 18px;letter-spacing:-2px}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--purple));color:transparent;background-clip:text}
+.lead{color:var(--muted);max-width:580px}
+.visual{height:310px;position:relative;display:grid;place-items:center;perspective:700px}
+.orb{width:160px;height:160px;border-radius:35%;background:linear-gradient(135deg,#67e8f9,#6654d9 55%,#d78aff);box-shadow:0 0 65px #6e78ff88;transform:rotateX(20deg) rotateY(-25deg);animation:float 5s ease-in-out infinite}
+.floatcard{position:absolute;background:#17213d;border:1px solid #52618d;border-radius:15px;padding:13px 17px;box-shadow:0 12px 35px #0007;font-weight:700}
+.floatcard small{display:block;color:var(--muted);font-weight:400}
+.c1{top:12%;left:0}
+.c2{right:0;top:25%}
+.c3{bottom:10%;left:20%}
+@keyframes float{50%{transform:translateY(-15px) rotateX(28deg) rotateY(25deg)}}
+section{margin-top:52px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h2{font-size:1.8rem;margin:0 0 7px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tile,.panel{background:linear-gradient(145deg,#17223f,#10182d);border:1px solid #28385d;border-radius:18px;padding:20px}
+.tile{cursor:pointer;transition:.2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.symbol{font-size:2rem;color:var(--cyan);font-weight:800}
+.tile h3{margin:7px 0}
+.tile p,.panel p{color:var(--muted);margin:0}
+.calculator{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{width:100%;padding:13px;border-radius:10px;border:1px solid #465477;background:#080f20;color:white;font:inherit;margin:8px 0 12px}
+.btn{border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(90deg,#3ccde4,#9b7bfa);color:#07101e;font-weight:800;cursor:pointer}
+.result{margin-top:14px;color:var(--cyan);font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:#030612d9;z-index:5;place-items:center;padding:20px}
+.modalbox{max-width:540px;width:100%;background:#131e38;border:1px solid #52618d;border-radius:18px;padding:25px}
+.close{float:right;background:none;border:0;color:white;font-size:1.5rem;cursor:pointer}
+.pill{display:inline-block;padding:5px 10px;background:#25365a;border-radius:99px;color:var(--cyan);font-size:.8rem;margin:4px}
+footer{border-top:1px solid #28385d;padding:25px;color:var(--muted);text-align:center;margin-top:50px}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;padding-top:35px}
+.visual{height:230px}
+.grid{grid-template-columns:1fr 1fr}
+.calculator{grid-template-columns:1fr}
+nav{font-size:.82rem}
+}
+@media(max-width:460px){
+.grid{grid-template-columns:1fr}
+.visual{height:210px}
+.floatcard{font-size:.85rem}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">INFO<span>STATISTICS</span></div>
+<nav>
+<a href="#concepts">Concepts</a>
+<a href="#calculator">Calculator</a>
+<a href="#applications">Applications</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div>
+<div class="eyebrow">Learn · Analyse · Apply</div>
+<h1>Where Statistics <span>Come to Life.</span></h1>
+<p class="lead">Explore the ideas behind data, understand how they work, and discover how statistics shape decisions in the real world.</p>
+<a class="pill" href="#concepts">Explore concepts ↓</a>
+</div>
+<div class="visual">
+<div class="orb"></div>
+<div class="floatcard c1">Mean<small>The average</small></div>
+<div class="floatcard c2">Median<small>The middle value</small></div>
+<div class="floatcard c3">Mode<small>Most frequent</small></div>
+</div>
+</div>
+
+<section id="concepts">
+<div class="sectionhead">
+<div>
+<h2>Explore statistical concepts</h2>
+<p class="sub">Select a concept to understand its meaning and use.</p>
+</div>
+</div>
+<div class="grid" id="conceptGrid"></div>
+</section>
+
+<section id="calculator">
+<h2>Quick statistics calculator</h2>
+<p class="sub">Enter numbers separated by commas or spaces.</p>
+<div class="panel calculator">
+<div>
+<label for="numbers">Your data</label>
+<input class="field" id="numbers" value="4, 7, 7, 9, 13, 16" placeholder="e.g. 4, 7, 7, 9">
+<button class="btn" onclick="calculate()">Calculate</button>
+<div class="result" id="result" aria-live="polite"></div>
+</div>
+<div>
+<h3>What you'll get</h3>
+<p>Mean, median, mode, population standard deviation and sample standard deviation, calculated from your data.</p>
+</div>
+</div>
+</section>
+
+<section id="applications">
+<h2>Statistics in the real world</h2>
+<p class="sub">Data helps people understand patterns and make informed decisions.</p>
+<div class="grid">
+<article class="tile"><div class="symbol">⌂</div><h3>Business & Economics</h3><p>Study markets, prices, sales and economic trends.</p></article>
+<article class="tile"><div class="symbol">✚</div><h3>Healthcare</h3><p>Understand clinical studies and population health data.</p></article>
+<article class="tile"><div class="symbol">◉</div><h3>Sports</h3><p>Compare performance and analyse game patterns.</p></article>
+<article class="tile"><div class="symbol">⚛</div><h3>Science & Research</h3><p>Test ideas, measure uncertainty and interpret results.</p></article>
+<article class="tile"><div class="symbol">▤</div><h3>Education</h3><p>Explore learning outcomes and assessment data.</p></article>
+<article class="tile"><div class="symbol">◎</div><h3>Everyday Life</h3><p>Make sense of surveys, forecasts and everyday numbers.</p></article>
+</div>
+</section>
+
+<footer>© 2026 Infostatistics · Learn · Analyse · Apply</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modalbox">
+<button class="close" onclick="closeModal()" aria-label="Close">×</button>
+<div class="eyebrow">Concept guide</div>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+<p id="modalUse" style="margin-top:14px"></p>
+</div>
+</div>
+
+<script>
+const concepts=[
+["Mean","x̄ = (sum of values) ÷ (number of values)","The mean is the arithmetic average. Add all values, then divide by how many values there are.","Used to summarise average scores, costs, temperatures and many other measurements."],
+["Median","The middle value after sorting","The median is the central value in an ordered data set. With an even number of values, average the two middle values.","Useful when unusually high or low values could distort the mean, such as income data."],
+["Mode","Most frequent value","The mode is the value that appears most often. A data set can have one mode, more than one, or none.","Useful for identifying the most common size, choice, response or category."],
+["Probability","0 ≤ P(event) ≤ 1","Probability describes how likely an event is, from impossible (0) to certain (1).","Used in risk analysis, forecasting, games and scientific models."],
+["Variance","Average squared deviation","Variance measures how spread out values are around their mean.","Used to compare variability in data sets and in statistical modelling."],
+["Standard deviation","Square root of variance","Standard deviation describes typical spread around the mean in the original units of the data.","Used to understand consistency, variation and the spread of measurements."],
+["Correlation","Association between variables","Correlation describes the direction and strength of an association between two variables. It does not prove causation.","Used to explore relationships, such as study time and test results."],
+["Regression","Model a relationship","Regression estimates how an outcome changes in relation to one or more explanatory variables.","Used for forecasting and analysing trends."],
+["Sampling","Study part of a population","Sampling selects a subset of a population to learn about the larger group.","Used in surveys, research studies and quality checks."]
+];
+
+const grid=document.getElementById('conceptGrid');
+
+concepts.forEach((c,i)=>{
+const el=document.createElement('article');
+el.className='tile';
+el.tabIndex=0;
+el.innerHTML=`<div class="symbol">${['x̄','½','●','%','σ²','σ','↗','ƒ','▦'][i]}</div><h3>${c[0]}</h3><p>${c[1]}</p>`;
+el.onclick=()=>openModal(c);
+el.onkeydown=e=>{
+if(e.key==='Enter'||e.key===' '){
+e.preventDefault();
+openModal(c);
+}
+};
+grid.appendChild(el);
+});
+
+function openModal(c){
+document.getElementById('modalTitle').textContent=c[0];
+document.getElementById('modalText').textContent=c[2];
+document.getElementById('modalUse').textContent='Real-world use: '+c[3];
+document.getElementById('modal').style.display='grid';
+}
+
+function closeModal(){
+document.getElementById('modal').style.display='none';
+}
+
+document.getElementById('modal').addEventListener('click',e=>{
+if(e.target.id==='modal')closeModal();
+});
+
+function calculate(){
+const raw=document.getElementById('numbers').value.trim();
+const nums=raw.split(/[,\s]+/).filter(Boolean).map(Number);
+const out=document.getElementById('result');
+
+if(!nums.length||nums.some(n=>!Number.isFinite(n))){
+out.textContent='Please enter valid numbers separated by commas or spaces.';
+return;
+}
+
+const sorted=[...nums].sort((a,b)=>a-b);
+const mean=nums.reduce((a,b)=>a+b,0)/nums.length;
+const mid=Math.floor(sorted.length/2);
+const median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
+
+const counts=new Map();
+nums.forEach(n=>counts.set(n,(counts.get(n)||0)+1));
+const max=Math.max(...counts.values());
+const modes=max===1?[]:[...counts].filter(x=>x[1]===max).map(x=>x[0]);
+
+const squared=nums.reduce((sum,n)=>sum+(n-mean)**2,0);
+const populationSD=Math.sqrt(squared/nums.length);
+const sampleSD=nums.length>1?Math.sqrt(squared/(nums.length-1)):null;
+
+out.textContent=
+`Mean: ${mean.toFixed(2)} · Median: ${median} · Mode: ${modes.length?modes.join(', '):'No mode'} · Population SD: ${populationSD.toFixed(2)} · Sample SD: ${sampleSD===null?'Need at least 2 values':sampleSD.toFixed(2)}`;
+}
+
+calculate();
+</script>
+</body>
+</html>
